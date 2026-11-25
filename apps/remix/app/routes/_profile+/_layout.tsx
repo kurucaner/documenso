@@ -8,7 +8,6 @@ import { useEffect, useState } from 'react';
 import { isRouteErrorResponse, Link, Outlet } from 'react-router';
 
 import { Header as AuthenticatedHeader } from '~/components/general/app-header';
-import { ForkAttributionFooter } from '~/components/general/fork-attribution-footer';
 import { GenericErrorLayout } from '~/components/general/generic-error-layout';
 import { appMetaTags } from '~/utils/meta';
 
@@ -75,8 +74,6 @@ export default function PublicProfileLayout() {
       <main className="my-8 px-4 md:my-12 md:px-8">
         <Outlet />
       </main>
-
-      <ForkAttributionFooter />
     </div>
   );
 }

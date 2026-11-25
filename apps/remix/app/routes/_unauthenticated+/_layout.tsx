@@ -1,7 +1,6 @@
 import backgroundPattern from '@documenso/assets/images/background-pattern.png';
 import { Outlet } from 'react-router';
 
-import { ForkAttributionFooter } from '~/components/general/fork-attribution-footer';
 import { PublicLegalLinks } from '~/components/general/public-legal-links';
 
 export default function Layout() {
@@ -27,7 +26,6 @@ export default function Layout() {
 
       <footer className="z-10 mt-8 flex w-full flex-col items-center gap-2">
         <PublicLegalLinks />
-        <ForkAttributionFooter className="px-0 py-0" />
       </footer>
     </main>
   );

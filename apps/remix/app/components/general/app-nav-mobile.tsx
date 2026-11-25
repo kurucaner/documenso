@@ -11,7 +11,6 @@ import { ReadStatus } from '@prisma/client';
 import { useMemo } from 'react';
 import { Link } from 'react-router';
 
-import { ForkAttributionFooter } from '~/components/general/fork-attribution-footer';
 import { useOptionalCurrentTeam } from '~/providers/team';
 
 export type AppNavMobileProps = {
@@ -118,8 +117,6 @@ export const AppNavMobile = ({ isMenuOpen, onMenuOpenChange }: AppNavMobileProps
           <div className="w-fit">
             <ThemeSwitcher />
           </div>
-
-          <ForkAttributionFooter className="justify-start px-0 py-0" />
         </div>
       </SheetContent>
     </Sheet>
