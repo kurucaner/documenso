@@ -31,6 +31,9 @@ export enum AppErrorCode {
   INCORRECT_PASSWORD = 'INCORRECT_PASSWORD',
   SAME_PASSWORD = 'SAME_PASSWORD',
   WEBHOOK_INVALID_REQUEST = 'WEBHOOK_INVALID_REQUEST',
+  WEBHOOK_HTTPS_REQUIRED = 'WEBHOOK_HTTPS_REQUIRED',
+  WEBHOOK_EVENT_ALREADY_SUBSCRIBED = 'WEBHOOK_EVENT_ALREADY_SUBSCRIBED',
+  EXTERNAL_2FA_DELIVERY_FAILED = 'EXTERNAL_2FA_DELIVERY_FAILED',
   SIGNUP_INVITE_INVALID = 'SIGNUP_INVITE_INVALID',
   SIGNUP_INVITE_EXPIRED = 'SIGNUP_INVITE_EXPIRED',
   ENVELOPE_DRAFT = 'ENVELOPE_DRAFT',
@@ -61,9 +64,11 @@ export enum AppErrorCode {
 
   /**
    * A completion request was made for a recipient that still has required
-   * fields which have not been inserted. Usually indicates the client's field
-   * state is out of sync with the server (e.g. a field insert failed to
-   * persist before submission).
+   * fields which have not been inserted, or on V2 envelopes, inserted fields
+   * which break their validation rules (e.g. a checkbox group without enough
+   * options selected). Usually indicates the client's field state is out of
+   * sync with the server (e.g. a field insert failed to persist before
+   * submission).
    */
   RECIPIENT_HAS_UNSIGNED_FIELDS = 'RECIPIENT_HAS_UNSIGNED_FIELDS',
 
@@ -124,6 +129,9 @@ export const genericErrorCodeToTrpcErrorCodeMap: Record<string, { code: string; 
   [AppErrorCode.SCHEMA_FAILED]: { code: 'INTERNAL_SERVER_ERROR', status: 500 },
   [AppErrorCode.TOO_MANY_REQUESTS]: { code: 'TOO_MANY_REQUESTS', status: 429 },
   [AppErrorCode.TWO_FACTOR_AUTH_FAILED]: { code: 'UNAUTHORIZED', status: 401 },
+  [AppErrorCode.WEBHOOK_HTTPS_REQUIRED]: { code: 'BAD_REQUEST', status: 400 },
+  [AppErrorCode.WEBHOOK_EVENT_ALREADY_SUBSCRIBED]: { code: 'BAD_REQUEST', status: 400 },
+  [AppErrorCode.EXTERNAL_2FA_DELIVERY_FAILED]: { code: 'INTERNAL_SERVER_ERROR', status: 502 },
   [AppErrorCode.ENVELOPE_DRAFT]: { code: 'BAD_REQUEST', status: 400 },
   [AppErrorCode.ENVELOPE_COMPLETED]: { code: 'BAD_REQUEST', status: 400 },
   [AppErrorCode.ENVELOPE_REJECTED]: { code: 'BAD_REQUEST', status: 400 },

@@ -4,7 +4,9 @@ import { z } from 'zod';
 export const ZWebhookResponseSchema = z.object({
   id: z.string(),
   webhookUrl: z.string(),
+  version: z.number(),
   eventTriggers: WebhookTriggerEventsSchema.array(),
+  events: z.string().array(),
   secret: z.string().nullable(),
   enabled: z.boolean(),
   createdAt: z.date(),

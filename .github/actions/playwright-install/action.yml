@@ -4,4 +4,4 @@ runs:
   steps:
     - name: Install playwright
       shell: bash
-      run: bunx playwright install --with-deps
+      run: bunx playwright install --with-deps chromium
